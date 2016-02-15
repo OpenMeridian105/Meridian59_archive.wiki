@@ -2,4 +2,4 @@
 * [[Build Instructions]]
 
 **Patch Notes**
-* [[1.0.17.0]]
+* [[Patch 1.0.0]]
