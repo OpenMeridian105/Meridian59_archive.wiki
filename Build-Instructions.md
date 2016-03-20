@@ -19,7 +19,7 @@ or greater.
 Getting Started: Server
 --------------
 * After compilation completes, browse to the `.\run\server folder`, and double click `blakserv.exe` to start the server.
-* Go to the `Administration` tab on the server's interface and enter the command: `create account admin username password` (with your desired username and password). You will see a message saying `Created ACCOUNT 2` or similar.
+* Accounts on blakserv require a username, password and email address to create. Email address validity is not checked beyond ensuring an @ symbol is present, and no : symbols are included. To create an account, go to the `Administration` tab on the server's interface and enter the command: `create account admin username password none@none` (with your desired username and password). You will see a message saying `Created ACCOUNT 2` or similar.
 * Then create a character slot on that account with `create admin 2`, using whichever number the previous line returned instead of 2.
 * You'll now be able to log in with this account name and password. Be sure to "save game" from the server interface to save this new account.
 
