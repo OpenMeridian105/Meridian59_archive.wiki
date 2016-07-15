@@ -1,8 +1,9 @@
 Build Instructions
 --------------
 
-* Install [Microsoft Visual Studio 2013](http://www.visualstudio.com/en-us/products/visual-studio-express-vs.aspx)
-or greater.
+* Install [Microsoft Visual Studio 2015 Community Edition](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx).
+During installation you will need to choose "Custom" installation and add the
+C++ components to the installation, as these are not installed by default (see https://msdn.microsoft.com/en-au/library/60k1461a.aspx).
 * Download the source code, either with a git client or with the "Download ZIP" option from your chosen repository.
 
 ### Visual Studio GUI build
@@ -10,9 +11,9 @@ or greater.
 * Click on the BUILD menu and select Build Solution (or press CTRL+SHIFT+B) to build.
 
 ### Makefile build
-* Locate your Visual Studio install folder, usually something like `"C:\Program Files (x86)\Microsoft Visual Studio 12.0"`.
-* Navigate to the Common folder, and then the Tools folder. Example: `"C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools"`.
-* Create a shortcut (by right-clicking on vsvars32.bat and selecting Create shortcut) called "Meridian Development Shell" on your desktop or in your start menu with the following property: Target: `%windir%\system32\cmd.exe /k "C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\vsvars32.bat"`
+* Locate your Visual Studio install folder, usually something like `"C:\Program Files (x86)\Microsoft Visual Studio 14.0"`.
+* Navigate to the Common folder, and then the Tools folder. Example: `"C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\Tools"`.
+* Create a shortcut (by right-clicking on vsvars32.bat and selecting Create shortcut) called "Meridian Development Shell" on your desktop or in your start menu with the following property: Target: `%windir%\system32\cmd.exe /k "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\Tools\vsvars32.bat"`
 * OPTIONAL: set the "Start In" property of your shortcut to the folder that contains the meridian source code for ease of use.
 * Open the new shortcut you just created and navigate to the folder containing the source code, then enter `nmake debug=1` to compile (in debug mode).
 
