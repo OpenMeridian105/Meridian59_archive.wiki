@@ -1,5 +1,5 @@
 ## Table of Contents
-* [Why do we use git/GitHub?](#what-is-gitgithub)
+* [What is git/GitHub?](#what-is-gitgithub)
 * [Initial Setup](#initial-setup)
 
 ## What is git/GitHub?
