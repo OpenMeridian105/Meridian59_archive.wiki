@@ -7,7 +7,7 @@
 
 GitHub provides web hosting for git repositories, giving us a central location where changes to the code can be seen and discussed. It has powerful features such as [Pull Requests](https://github.com/OpenMeridian105/Meridian59/pulls), which is where contributors can submit changes to the game and [Issues](https://github.com/OpenMeridian105/Meridian59/issues), where anyone can submit ideas and bug reports.
 
-These services combined allow all people interested in working on the game to keep an updated local (on your own computer) copy of the Meridian 59 repository, to work on code changes or new rooms/graphics in branches, and to submit changes easily.
+These services combined allow all people interested in working on the game to keep an updated local (on your own computer) copy of the Meridian 59 repository, to work on code changes or new rooms/graphics in branches, and to submit and share changes easily.
 
 ## Initial Setup
 ### Create a GitHub account
