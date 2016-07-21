@@ -18,7 +18,7 @@ To easily work with code repositories on your own computer (also known as workin
 You need to obtain a copy (which we call a fork) of the repository on your own GitHub account. To do this, go to the [OpenMeridian105 Meridian 59 repo page](https://github.com/OpenMeridian105/Meridian59) and click the `Fork` button in the top-right corner of the page.
 ### 'Clone' the repository
 Next you need to download the repository. This is done from your own GitHub account page (i.e. https://github.com/your_username/Meridian59). Click on the `Clone or download` button, then click `Open in Desktop`. The GitHub Desktop software will then download the repository.
-### GitHub Desktop configuration
+### GitHub Desktop configuration and intro to the command line
 When the repository download is complete, GitHub Desktop should should you a window similar to this:
 <p align="center">
    <img src="http://i.imgur.com/HQpII9Z.png" width="512">
@@ -33,4 +33,28 @@ To change these, open a GitHub shell (command line prompt) using the gear icon i
    <img src="http://i.imgur.com/5mArZFy.png" width="512">
 </p>
 
-Work in progress
+You should be presented with a command prompt like this:
+<p align="center">
+   <img src="http://i.imgur.com/FuoiRzI.png" width="512">
+</p>
+
+The screenshot shows an important visual feature - the name of the current 'branch', shown in the above screenshot in light blue (branch name develop). You will use the command prompt for many useful git functions in the future, so take note of how to open it.
+
+#### Changing the default text editor
+The default text editor for GitHub Desktop is Vim, which many users may be unfamiliar with. You can switch this to any text editor, but the recommended one is [Notepad++](https://notepad-plus-plus.org). To switch to this editor, download it first if you do not already have it, then paste the following command in the command prompt and press enter:
+
+`git config --global core.editor "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"`
+
+If you installed Notepad++ somewhere other than the default directory, or are on a 32-bit version of Windows, you will need to edit the location of Notepad++ in the above command. For more information on setting editors in GitHub, this [StackOverflow answer](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows) is the most helpful resource I've found so far.
+
+#### Setting up links to other GitHub repositories
+The following screenshot shows the result of running the git command `git remote -v` which will show you which GitHub repositories you already have shortcuts set up for:
+<p align="center">
+   <img src="http://i.imgur.com/AN1N7Ex.png" width="512">
+</p>
+The defaults you are likely to have on setup are `origin`, which should point to your own GitHub account page, and `upstream` or `OpenMeridian105`, which should point to the main 105 repository (shown as `upstream` in the screenshot).
+
+You can add other repositories using the following command (shown with the server 112 repo as example):
+`git remote add Server112 https://github.com/Arantis/Meridian59_112.git`
+
+For more information on adding remotes, GitHub has a [help page on the subject](https://help.github.com/articles/configuring-a-remote-for-a-fork/).
