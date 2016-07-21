@@ -85,3 +85,8 @@ To 'push' the changes to your GitHub account, use the command `git push origin d
 <p align="center">
    <img src="http://i.imgur.com/loQrMWF.png" width="512">
 </p>
+
+To update your `master` branch, the same commands are used except with `develop` replaced with `master`, so checkout the master branch using `git checkout master`, followed by `git pull upstream master` and `git push origin master`.
+<p align="center">
+   <img src="http://i.imgur.com/XLdSLNH.png" width="512">
+</p>
