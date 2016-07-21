@@ -69,6 +69,12 @@ The master branch is the version of the code that is currently running on 105. T
 
 The develop branch is the 'main' branch of the repo, and when you go to the OpenMeridian105 repo page, this is the branch displayed by default. This branch is (as the name suggest) where development on the game occurs. All Pull Requests (except for pre-approved hotfixes) should be targeted at the develop branch. Also when you create new branches to make changes to the game, these branches are made from the develop branch.
 
+This process (master/develop branches, hotfixes) is similar to the [git branching model described here](http://nvie.com/posts/a-successful-git-branching-model/). 
+
 ### Keeping your local repository up to date
 Whenever changes are made to the OpenMeridian105 copy of the Meridian59 repo, you will need to download these changes to your computer and then upload them to your GitHub repo. It is possible to do this through the GitHub Desktop UI, but the safest way is through the Git shell command prompt (the same one opened when setting up GitHub Desktop above).
 
+To update from the command prompt, open Git Shell from the gear icon in the top-right of the GitHub Desktop UI. From the command prompt, make sure you are on the correct branch (develop to update from the main develop code, master to update from the production 105 code). You can change branches using the command `git checkout branchname`, so to switch to the `develop` branch you would type `git checkout develop`.
+<p align="center">
+   <img src="http://i.imgur.com/a4dc4MH.png" width="512">
+</p>
