@@ -1,13 +1,14 @@
 ## Table of Contents
 * [What is git/GitHub?](#what-is-gitgithub)
 * [Initial Setup](#initial-setup)
+* [Using GitHub](#using-github)
 
 ## What is git/GitHub?
 [git](https://en.wikipedia.org/wiki/Git_%28software%29) is a 'version control system' used in software development, which provides us with the tools to easily make changes to the Meridian 59 'repository' (the code listing you see on the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59)). It also provides us with a history of all the changes made, further simplifying development on the game.
 
 GitHub provides web hosting for git repositories, giving us a central location where changes to the code can be seen and discussed. It has powerful features such as [Pull Requests](https://github.com/OpenMeridian105/Meridian59/pulls), which is where contributors can submit changes to the game and [Issues](https://github.com/OpenMeridian105/Meridian59/issues), where anyone can submit ideas and bug reports.
 
-These services combined allow all people interested in working on the game to keep an updated local (on your own computer) copy of the Meridian 59 repository, to work on code changes or new rooms/graphics in branches, and to submit and share changes easily.
+These services combined allow all people interested in working on the game to keep an updated local (on your own computer) copy of the Meridian 59 repository, to work on code changes or new rooms/graphics in branches, and to submit and share changes easily. When describing the use of the two services to work on the game, the terms 'git' and 'GitHub' are often used interchangeably.
 
 ## Initial Setup
 ### Create a GitHub account
@@ -58,3 +59,16 @@ You can add other repositories using the following command (shown with the serve
 `git remote add Server112 https://github.com/Arantis/Meridian59_112.git`
 
 For more information on adding remotes, GitHub has a [help page on the subject](https://help.github.com/articles/configuring-a-remote-for-a-fork/).
+
+## Using GitHub
+The most important feature of git are its `branches`, and this is often the most difficult part of git to fully understand. Branches can be viewed as copies of the repository that can have changes made to them, without affecting other copies (i.e. other branches) of the repository. The Meridian59 repository you cloned to your computer should already have several branches, and two of these are very important:
+- The `master` branch
+
+The master branch is the version of the code that is currently running on 105. This is always as stable as possible, and is only updated by merging hotfixes or during patches when the `develop` branch is merged into it.
+- The `develop` branch
+
+The develop branch is the 'main' branch of the repo, and when you go to the OpenMeridian105 repo page, this is the branch displayed by default. This branch is (as the name suggest) where development on the game occurs. All Pull Requests (except for pre-approved hotfixes) should be targeted at the develop branch. Also when you create new branches to make changes to the game, these branches are made from the develop branch.
+
+### Keeping your local repository up to date
+Whenever changes are made to the OpenMeridian105 copy of the Meridian59 repo, you will need to download these changes to your computer and then upload them to your GitHub repo. It is possible to do this through the GitHub Desktop UI, but the safest way is through the Git shell command prompt (the same one opened when setting up GitHub Desktop above).
+
