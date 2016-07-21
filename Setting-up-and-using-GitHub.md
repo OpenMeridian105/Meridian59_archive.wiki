@@ -6,6 +6,7 @@
   * [Creating new branches](#creating-new-branches)
   * [Committing changes](#committing-changes-creating-commits)
   * [Making a Pull Request](#making-a-pull-request)
+  * [How to update your existing branches](#how-to-update-your-existing-branches)
 
 ## What is git/GitHub?
 [git](https://en.wikipedia.org/wiki/Git_%28software%29) is a 'version control system' used in software development, which provides us with the tools to easily make changes to the Meridian 59 'repository' (the code listing you see on the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59)). It also provides us with a history of all the changes made, further simplifying development on the game.
@@ -119,4 +120,16 @@ You can see in the file listing there are two changed files, room.kod and system
 Once you have created the commit, you can upload it by clicking the `Publish` (for the first commit) or `Sync` (subsequent commits) buttons in the top-right corner of the GitHub Desktop UI. From the command prompt, the same thing can be accomplished with the command `git push origin branchname`. The branch will then be available on your online GitHub account.
 
 ### Making a Pull Request
-Once you have uploaded your changes, you can submit them to the OpenMeridian105 repository (or any other fork) using the website for the appropriate repo.
+Once you have uploaded your changes, you can submit them to the OpenMeridian105 repository (or any other fork) using the website for the appropriate repo. To do this (using 105 as an example), head to the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59). If you have recently uploaded your branch, you will have a new option present on the page (most likely with a light instead of dark theme, but in the same place):
+<p align="center">
+   <img src="http://i.imgur.com/laeN6Ye.png" width="512">
+</p>
+You can click on the `Compare & pull request` button to create your Pull Request (PR). Doing so will send you to a PR submission form:
+<p align="center">
+   <img src="http://i.imgur.com/bDfpixT.png" width="512">
+</p>
+If you only had a single commit, the title and description will auto-fill from whatever you wrote for the commit message/description. Otherwise, you will need to fill these out. Try to make the description as useful as possible, but not too long (bullet points are fine). You should also read the [guidelines for contribution](https://github.com/OpenMeridian105/Meridian59/blob/develop/CONTRIBUTING.md) linked on the PR submission form (or read it now) which details some specifics on how to set out code, guidelines for creating good PRs, and some details on coding in the kod scripting language. The PR submission form will also let you change the source and destination branches (and repositories) of the PR. You shouldn't usually need to change these, but it provides a way to submit a PR to a different repository or branch. When you have filled out the title and description, you can click `Create pull request` to submit it.
+
+If you want to make a PR using a branch you've had online for a while, you won't have the option to open the PR from the main repo webpage. You can still create a PR for these branches from the [Pull Requests](https://github.com/OpenMeridian105/Meridian59/pulls) page, though you will need to select the destination (the first repo and branch options, which should be set to `OpenMeridian105` and `develop` for 105) and source (your own repo and the branch to submit) from the PR submission form. Once you fill out those options, you can click `Create pull request` and you will receive the usual PR submission form to fill out with title and description.
+
+### How to update your existing branches
