@@ -5,6 +5,7 @@
   * [Staying up to date](#keeping-your-local-repository-up-to-date)
   * [Creating new branches](#creating-new-branches)
   * [Committing changes](#committing-changes-creating-commits)
+  * [Making a Pull Request](#making-a-pull-request)
 
 ## What is git/GitHub?
 [git](https://en.wikipedia.org/wiki/Git_%28software%29) is a 'version control system' used in software development, which provides us with the tools to easily make changes to the Meridian 59 'repository' (the code listing you see on the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59)). It also provides us with a history of all the changes made, further simplifying development on the game.
@@ -116,3 +117,6 @@ When you are finished making changes on a branch, or wish to save your work (e.g
 You can see in the file listing there are two changed files, room.kod and system.kod. The box next to system.kod has a tick, which means this file will be added to the commit, whereas room.kod will not be added (no tick). The first text box underneath the file listing has the commit message (keep this fairly short), and the second box has a larger description. To create the commit, click the `Commit to test_branch` text underneath the commit messages.
 
 Once you have created the commit, you can upload it by clicking the `Publish` (for the first commit) or `Sync` (subsequent commits) buttons in the top-right corner of the GitHub Desktop UI. From the command prompt, the same thing can be accomplished with the command `git push origin branchname`. The branch will then be available on your online GitHub account.
+
+### Making a Pull Request
+Once you have uploaded your changes, you can submit them to the OpenMeridian105 repository (or any other fork) using the website for the appropriate repo.
