@@ -2,6 +2,9 @@
 * [What is git/GitHub?](#what-is-gitgithub)
 * [Initial Setup](#initial-setup)
 * [Using GitHub](#using-github)
+  * [Staying up to date](#keeping-your-local-repository-up-to-date)
+  * [Creating new branches](#creating-new-branches)
+  * [Committing changes](#committing-changes-creating-commits)
 
 ## What is git/GitHub?
 [git](https://en.wikipedia.org/wiki/Git_%28software%29) is a 'version control system' used in software development, which provides us with the tools to easily make changes to the Meridian 59 'repository' (the code listing you see on the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59)). It also provides us with a history of all the changes made, further simplifying development on the game.
@@ -90,3 +93,26 @@ To update your `master` branch, the same commands are used except with `develop`
 <p align="center">
    <img src="http://i.imgur.com/XLdSLNH.png" width="512">
 </p>
+
+### Creating new branches
+Whenever you want to make changes to the code, or work on a new piece of art (textures, items), or work on a new room, you will want to do this in a new branch. This provides many benefits:
+- Changes on your computer are kept separate from the known working copy of the code (develop/master branches).
+- You can work on several different things, keeping each in a separate branch.
+- It is very easy to show your work to others, by uploading the branch.
+- Git keeps a log of 'commits' you make on the branch, so you can roll back (remove) some of your changes if you make a mistake.
+- Uploading your changes to your GitHub account provides an online backup in case you lose work locally, and also allows you to work on the same code from multiple computers.
+
+Branches can be created from the GitHub Desktop UI, or from the Git shell command prompt (which will be shown here). First open the Git shell as shown above, and ensure you are on the `develop` branch. Use the command `git checkout -b branchname` to create your new branch, for example to create a new branch called test_branch, type `git checkout -b test_branch`.
+<p align="center">
+   <img src="http://i.imgur.com/tFgcy0Q.png" width="512">
+</p>
+Now you can make any changes you like to the repository (code changes, room changes, new files). Note that you should **never** make changes directly on the develop or master branches - these should always be identical to the upstream (OpenMeridian105 in this case) copies to allow you to pull updates easily.
+
+### Committing changes (creating commits)
+When you are finished making changes on a branch, or wish to save your work (e.g. if you want to upload it) you need to create a `commit`. This is most easily done from the GitHub Desktop UI as it has a nice visual indicator of which files have been changed or added, and which ones are going to be added in the commit. This screenshot shows the UI with the commit message and description filled out:
+<p align="center">
+   <img src="http://i.imgur.com/UjzYF5v.png" width="512">
+</p>
+You can see in the file listing there are two changed files, room.kod and system.kod. The box next to system.kod has a tick, which means this file will be added to the commit, whereas room.kod will not be added (no tick). The first text box underneath the file listing has the commit message (keep this fairly short), and the second box has a larger description. To create the commit, click the `Commit to test_branch` text underneath the commit messages.
+
+Once you have created the commit, you can upload it by clicking the `Publish` (for the first commit) or `Sync` (subsequent commits) buttons in the top-right corner of the GitHub Desktop UI. From the command prompt, the same thing can be accomplished with `git push origin branchname`.
