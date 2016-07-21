@@ -78,3 +78,10 @@ To update from the command prompt, open Git Shell from the gear icon in the top-
 <p align="center">
    <img src="http://i.imgur.com/a4dc4MH.png" width="512">
 </p>
+
+To 'pull' the changes from the OpenMeridian105 repository's copy of the develop branch to your local develop branch, use the command `git pull upstream develop`. Note that if you have the 105 repo saved under a different shortcut (i.e. not `upstream`) you will need to swap upstream for whatever your link is. You can see a listing of these with `git remote -v`.
+
+To 'push' the changes to your GitHub account, use the command `git push origin develop`. All the commands are shown in the following screenshot:
+<p align="center">
+   <img src="http://i.imgur.com/loQrMWF.png" width="512">
+</p>
