@@ -110,6 +110,8 @@ Branches can be created from the GitHub Desktop UI, or from the Git shell comman
 </p>
 Now you can make any changes you like to the repository (code changes, room changes, new files). Note that you should **never** make changes directly on the develop or master branches - these should always be identical to the upstream (OpenMeridian105 in this case) copies to allow you to pull updates easily.
 
+New branches that you create will contain all the changes of the branch you create them from. For the example above, the new branch was created from the `develop` branch, thus starts off identical to that branch. If you had created the new branch from the `master` branch, it would instead be identical to `master`. Note that if you then update or otherwise change the original branch (e.g. pulling updates from the 105 repo), those changes do not get applied automatically to any branches you have created yourself, and you will need to update any created branches manually.
+
 ### Committing changes (creating commits)
 When you are finished making changes on a branch, or wish to save your work (e.g. if you want to upload it) you need to create a `commit`. This is most easily done from the GitHub Desktop UI as it has a nice visual indicator of which files have been changed or added, and which ones are going to be added in the commit. This screenshot shows the UI with the commit message and description filled out:
 <p align="center">
@@ -133,3 +135,14 @@ If you only had a single commit, the title and description will auto-fill from w
 If you want to make a PR using a branch you've had online for a while, you won't have the option to open the PR from the main repo webpage. You can still create a PR for these branches from the [Pull Requests](https://github.com/OpenMeridian105/Meridian59/pulls) page, though you will need to select the destination (the first repo and branch options, which should be set to `OpenMeridian105` and `develop` for 105) and source (your own repo and the branch to submit) from the PR submission form. Once you fill out those options, you can click `Create pull request` and you will receive the usual PR submission form to fill out with title and description.
 
 ### How to update your existing branches
+Whenever the OpenMeridian105 repo `master` and `develop` branches have new commits merged into them, you will need to manually merge these commits into any new branches you have created. This is especially important for any branches you have submitted to the 105 repo as Pull Requests - if those branches do not contain all the changes present in the original (develop or master) branch it can cause merge conflicts (errors during merge).
+
+The first step to updating your branches is to ensure the base branch (most likely develop) is up to date with the 105 develop branch as detailed above in [Keeping your local repository up to date](#keeping-your-local-repository-up-to-date).
+
+Next, switch to your branch using the command `git checkout branchname`, then run the command `git rebase develop`. If the base branch for your branch is `master` instead of `develop`, you would use the command `git rebase master` instead. If there are no conflicts, you can then update the GitHub copy of the branch using the command `git push -f`. This scenario is shown in the following screenshot (including updating `develop`):
+<p align="center">
+   <img src="http://i.imgur.com/SbIthjG.png" width="512">
+</p>
+
+
+
