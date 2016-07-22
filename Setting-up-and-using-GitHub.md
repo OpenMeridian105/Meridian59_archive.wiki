@@ -146,10 +146,27 @@ Whenever the OpenMeridian105 repo `master` and `develop` branches have new commi
 
 The first step to updating your branches is to ensure the base branch (most likely develop) is up to date with the 105 develop branch as detailed above in [Keeping your local repository up to date](#keeping-your-local-repository-up-to-date).
 
-Next, switch to your branch using the command `git checkout branchname`, then run the command `git rebase develop`. If the base branch for your branch is `master` instead of `develop`, you would use the command `git rebase master` instead. If there are no conflicts, you can then update the GitHub copy of the branch using the command `git push -f`. This scenario is shown in the following screenshot (including updating `develop`):
+Next, switch to your branch using the command `git checkout branchname`, then run the command `git rebase develop` (also known as 'rebasing' a branch). If the base branch for your branch is `master` instead of `develop`, you would use the command `git rebase master` instead. If there are no conflicts, you can then update the GitHub copy of the branch using the command `git push -f`. This scenario is shown in the following screenshot (including updating `develop`):
 <p align="center">
    <img src="http://i.imgur.com/SbIthjG.png" width="512">
 </p>
 
+Unfortunately, you may occasionally encounter a 'merge conflict' while attempting to rebase, which looks like this:
+<p align="center">
+   <img src="http://i.imgur.com/y0NUyCP.png" width="512">
+</p>
 
+When rebasing a branch, git tries to replay adding the commits on top of the updated develop branch and if there are edits on the same line of a file, or the same binary file (e.g. a room file) is modified, git requires the user to manually edit the files to resolve the conflict. For source code files this is often fairly easy, and looking at the GitHub Desktop UI will show the offending file/lines:
+<p align="center">
+   <img src="http://i.imgur.com/szQ5ZSs.png" width="512">
+</p>
+To resolve this, just edit the conflicting file and choose which code should exist at the location marked with the `<<<<<<<` and `>>>>>>>`.
 
+If the conflict is in a binary (room, graphics) file it is harder to resolve, as there are likely changes in the base branch's copy of the file you will need to incorporate. If you encounter this kind of conflict, you should join the Meridian 59 development IRC channel (channel #Meridian59de on irc.esper.net) to get help resolving the issue.
+
+After resolving the conflicts, you can continue the rebase by adding the changed files using `git add .` to add all files, or `git add filename` to add a specific file, followed by `git rebase --continue` as shown below:
+<p align="center">
+   <img src="http://i.imgur.com/oeMbgCU.png" width="512">
+</p>
+
+If at any point you need to abort the rebase, simply use the command `git rebase --abort`.
