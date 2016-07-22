@@ -1,6 +1,13 @@
 ## Table of Contents
 * [What is git/GitHub?](#what-is-gitgithub)
 * [Initial Setup](#initial-setup)
+  * [Create a GitHub account](#create-a-github-account)
+  * [Download the GitHub software](#download-the-github-software)
+  * ['Fork' the repository](#fork-the-repository)
+  * ['Clone' the repository](#clone-the-repository)
+  * [Software config and intro to the command line](#github-desktop-configuration-and-intro-to-the-command-line)
+    * [Changing the default text editor](#changing-the-default-text-editor)
+    * [Setting up links to other GitHub repositories](#setting-up-links-to-other-github-repositories)
 * [Using GitHub](#using-github)
   * [Staying up to date](#keeping-your-local-repository-up-to-date)
   * [Creating new branches](#creating-new-branches)
