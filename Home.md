@@ -11,4 +11,10 @@ To get started with development check out the [Build Instructions](https://githu
 To download and play the game, create an account and download a game client installer from the [Server 105 website](https://www.meridiannext.com/play/).
 
 #### Links
-[Open Meridian Project Forums](http://openmeridian.org/forums)
+[Open Meridian Project Forums](http://openmeridian.org/forums) - Meridian 59 community forums hosted by the Open Meridian project.
+
+[3D Ogre engine client GitHub page](https://github.com/cyberjunk/meridian59-dotnet) - New Meridian 59 3D Ogre client.
+
+[Room editor GitHub page](https://github.com/OpenMeridian105/GZDoomBuilder_M59) - Meridian 59 room editor.
+
+[Notepad++ plugin for kod GitHub page](https://github.com/skittles1/LexerKod)
