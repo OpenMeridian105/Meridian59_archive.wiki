@@ -1,3 +1,6 @@
+# Welcome to the Meridian 59 Server 105 wiki!
+***
+
 ### Play
 To download and play the game, create an account and download a game client installer from the [Server 105 website](https://www.meridiannext.com/play/).
 
