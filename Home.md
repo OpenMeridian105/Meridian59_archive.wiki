@@ -1,4 +1,4 @@
-# Welcome to the Meridian 59 Server 105 wiki!
+### Welcome to the Meridian 59 Server 105 wiki!
 ***
 
 ### Play
