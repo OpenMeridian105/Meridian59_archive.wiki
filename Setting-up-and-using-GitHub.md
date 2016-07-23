@@ -71,6 +71,8 @@ The default text editor for GitHub Desktop is Vim, which many users may be unfam
 
 `git config --global core.editor "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"`
 
+You can verify this command worked using the command `git config --global core.editor` - it should repeat back the location you just entered.
+
 If you installed Notepad++ somewhere other than the default directory, or are on a 32-bit version of Windows, you will need to edit the location of Notepad++ in the above command. For more information on setting editors in GitHub, this [StackOverflow answer](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows) is the most helpful resource I've found so far.
 
 #### Setting up links to other GitHub repositories
