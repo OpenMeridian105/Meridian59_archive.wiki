@@ -14,6 +14,13 @@
   * [Committing changes](#committing-changes-creating-commits)
   * [Making a Pull Request](#making-a-pull-request)
   * [How to update your existing branches](#how-to-update-your-existing-branches)
+* [Troubleshooting/Advanced topics](#troubleshootingadvanced-topics)
+  * [Fixing 'merge commits' during rebasing](#fixing-merge-commits-during-rebasing)
+  * [Removing accidental commits to master or develop](#removing-accidental-commits-to-master-or-develop)
+  * [Moving commits from one branch to another](#moving-commits-from-one-branch-to-another)
+  * [Saving work without creating a commit (stashing)](#saving-work-without-creating-a-commit-stashing)
+  * [Combining multiple commits (squashing commits)](#combining-multiple-commits-squashing-commits)
+  * [Listing and deleting branches](#listing-and-deleting-branches)
 
 ## What is git/GitHub?
 [git](https://en.wikipedia.org/wiki/Git_%28software%29) is a 'version control system' used in software development, which provides us with the tools to easily make changes to the Meridian 59 'repository' (the code listing you see on the [OpenMeridian105 GitHub page](https://github.com/OpenMeridian105/Meridian59)). It also provides us with a history of all the changes made, further simplifying development on the game.
@@ -22,15 +29,21 @@ GitHub provides web hosting for git repositories, giving us a central location w
 
 These services combined allow all people interested in working on the game to keep an updated local (on your own computer) copy of the Meridian 59 repository, to work on code changes or new rooms/graphics in branches, and to submit and share changes easily. When describing the use of the two services to work on the game, the terms 'git' and 'GitHub' are often used interchangeably.
 
+In addition to this guide, you can read more about git commands in the [git documentation](https://git-scm.com/doc). The git features listed in this guide (everything run from the command prompt) are just a small part of the tools available for working with git repositories. There is also a [GitHub help site](https://help.github.com/) with a specific section for [git-related topics](https://help.github.com/categories/using-git/). Reading this guide first is recommended.
+
 ## Initial Setup
 ### Create a GitHub account
 If you haven't done so already, create an account from the [GitHub homepage](https://github.com).
+
 ### Download the GitHub software
 To easily work with code repositories on your own computer (also known as working 'locally') you need software to run the git commands to create new branches, upload changes to GitHub and update your local copy of the codebase. The preferred software (and the one this guide assumes you will be using) is [GitHub Desktop](https://desktop.github.com/). Download and install this.
+
 ### 'Fork' the repository
 You need to obtain a copy (which we call a fork) of the repository on your own GitHub account. To do this, go to the [OpenMeridian105 Meridian 59 repo page](https://github.com/OpenMeridian105/Meridian59) and click the `Fork` button in the top-right corner of the page.
+
 ### 'Clone' the repository
 Next you need to download the repository. This is done from your own GitHub account page (i.e. https://github.com/your_username/Meridian59). Click on the `Clone or download` button, then click `Open in Desktop`. The GitHub Desktop software will then download the repository.
+
 ### GitHub Desktop configuration and intro to the command line
 When the repository download is complete, GitHub Desktop should should you a window similar to this:
 <p align="center">
@@ -115,7 +128,7 @@ Branches can be created from the GitHub Desktop UI, or from the Git shell comman
 <p align="center">
    <img src="http://i.imgur.com/tFgcy0Q.png" width="512">
 </p>
-Now you can make any changes you like to the repository (code changes, room changes, new files). Note that you should **never** make changes directly on the develop or master branches - these should always be identical to the upstream (OpenMeridian105 in this case) copies to allow you to pull updates easily.
+Now you can make any changes you like to the repository (code changes, room changes, new files). Note that you should **never** make changes directly on the develop or master branches - these should always be identical to the upstream (OpenMeridian105 in this case) copies to allow you to pull updates easily. If you have made changes while still on master or develop but have not yet made the commit, you can still create a new branch and your changes will be moved to that branch.
 
 New branches that you create will contain all the changes of the branch you create them from. For the example above, the new branch was created from the `develop` branch, thus starts off identical to that branch. If you had created the new branch from the `master` branch, it would instead be identical to `master`. Note that if you then update or otherwise change the original branch (e.g. pulling updates from the 105 repo), those changes do not get applied automatically to any branches you have created yourself, and you will need to update any created branches manually.
 
@@ -156,6 +169,14 @@ Unfortunately, you may occasionally encounter a 'merge conflict' while attemptin
    <img src="http://i.imgur.com/y0NUyCP.png" width="512">
 </p>
 
+If this happens, follow the instructions in the [Fixing 'merge commits' during rebasing](#fixing-merge-commits-during-rebasing) section of this guide.
+
+If at any point you need to abort the rebase, simply use the command `git rebase --abort`.
+
+## Troubleshooting/Advanced topics
+Learning to use git and GitHub effectively tends to be the most difficult part of contributing to development on the game, but if all instructions above are followed it should be a relatively painless experience. If you encounter any issues trying to work with the above guide, and are unable to find a solution in this section, please ask for help in the Meridian 59 development IRC channel on EsperNet (channel #Meridian59de, irc.esper.net) or open an issue on this repository's [Issue page](https://github.com/OpenMeridian105/Meridian59/issues).
+
+### Fixing 'merge commits' during rebasing
 When rebasing a branch, git tries to replay adding the commits on top of the updated develop branch and if there are edits on the same line of a file, or the same binary file (e.g. a room file) is modified, git requires the user to manually edit the files to resolve the conflict. For source code files this is often fairly easy, and looking at the GitHub Desktop UI will show the offending file/lines:
 <p align="center">
    <img src="http://i.imgur.com/szQ5ZSs.png" width="512">
@@ -169,4 +190,38 @@ After resolving the conflicts, you can continue the rebase by adding the changed
    <img src="http://i.imgur.com/oeMbgCU.png" width="512">
 </p>
 
-If at any point you need to abort the rebase, simply use the command `git rebase --abort`.
+### Removing accidental commits to master or develop
+If you accidentally create a commit on the `master` or `develop` branches (or just on the wrong branch) it can easily be moved to a new branch and removed from the base branch. Any branch you create from the base branch (lets assume `develop`) will contain all the commits for that branch, including the accidentally created one. Create a new branch using the usual command (`git checkout -b branchname`), verify the branch was created, then return to the develop branch using `git checkout develop`. Your commit will be saved on the new branch, and you can safely remove it from develop using the command `git reset --hard head~1` (the number after ~ specifies the number of commits to remove). Your develop branch should then match 105's branches exactly. If you remove too many commits from develop, you can just update from the 105 branch as per normal with `git pull upstream develop`.
+
+### Moving commits from one branch to another
+If you have two branches you are working on (e.g. both created from develop, new commits on both) and make a commit on the wrong one, you can move this commit directly to the correct branch. Each commit can be identified by a unique hash - you can see examples of these on the [OpenMeridian105/Meridian59 commit log](https://github.com/OpenMeridian105/Meridian59/commits/develop) (the hashes are the 7-character [hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) sequences to the right of each commit). To move the commit from one branch to another, you need this hash (you only need enough characters for git to single out the commit, 5 or 6 is usually enough).
+
+To obtain the hash for your own commits, open a Git shell use the `git log` command from the branch which will show you details on each recent commit. Press `q` to exit log printing mode (use up and down arrows to move around the log if necessary). Note down the hash that you need and move to the target branch using `git checkout branchname`. Then you can pull the commit into this branch using the command `git cherry-pick commit_hash` where `commit_hash` is the hash for your commit. You can see an example of this in the following screenshot:
+<p align="center">
+   <img src="http://i.imgur.com/mFlhgiA.png" width="512">
+</p>
+Note that this leaves the commit on the source branch, and adds it to the target branch with a different hash.
+
+### Saving work without creating a commit (stashing)
+Sometimes you need to switch branches and your work is not ready for committing. You can save your work using the git command `git stash` from Git shell, which creates a pseudo-commit of your work which can be retrieved later. To see a list of what you have stashed, use the command 'git stash list'. To retrieve the last stashed work, use the command 'git stash pop'. The [git documentation on git stash](https://git-scm.com/docs/git-stash) can provide more information on using this command.
+
+### Combining multiple commits (squashing commits)
+Occasionally you will want to combine multiple commits into a single one. For example, if you are working on a new feature in a branch and you make several small commits as you work, the result might be more easily viewed as a single commit. Another example is any commit containing small typo or syntax fixes - these should be combined into larger commits in a multi-commit branch/pull request. To do this you need to 'squash' the commits using the `rebase` command.
+
+From the Git shell, run `git rebase -i develop` (assuming your branch was based off the develop branch). This will open your chosen GitHub editor (which if you set it in [Changing the default text editor](#changing-the-default-text-editor) will be Notepad++).
+<p align="center">
+   <img src="http://i.imgur.com/gHEt4yk.png" width="512">
+</p>
+To combine ('squash') a commit into the one above it, change the word `pick` to `fixup`. For example, to combine the last two commits from the previous screenshot, change the last commit:
+<p align="center">
+   <img src="http://i.imgur.com/yykodmg.png" width="512">
+</p>
+You can then save the document and exit the editor window, and git will resume the rebase. If you have uploaded this branch to GitHub, you can update it using `git push -f`.
+
+### Listing and deleting branches
+From Git shell, you can obtain a list of all your created branches with `git branch -a`. Your local branches are listed first, then references to 'remote' branches on GitHub (in your own repo, and those in the OpenMeridian105 repo).
+
+If you wish to delete a branch, use the command `git branch -d branchname`. You should do this once your branch has been merged into the 105 repo, to avoid ending up with too many branches. This only deletes the branch on your computer - if you want to also delete the branch from GitHub, you must do so from your own GitHub page. The branches section of your GitHub page can be accessed here:
+<p align="center">
+   <img src="http://i.imgur.com/DBph7UL.png" width="512">
+</p>
