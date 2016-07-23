@@ -42,7 +42,7 @@ To easily work with code repositories on your own computer (also known as workin
 You need to obtain a copy (which we call a fork) of the repository on your own GitHub account. To do this, go to the [OpenMeridian105 Meridian 59 repo page](https://github.com/OpenMeridian105/Meridian59) and click the `Fork` button in the top-right corner of the page.
 
 ### 'Clone' the repository
-Next you need to download the repository. This is done from your own GitHub account page (i.e. https://github.com/your_username/Meridian59). Click on the `Clone or download` button, then click `Open in Desktop`. The GitHub Desktop software will then download the repository.
+Next you need to download the repository. This is done from your own GitHub account page (i.e. https://github.com/your_username/Meridian59). Click on the `Clone or download` button, then click `Open in Desktop`. Then go to the GitHub Desktop software and verify the name and location to save the repository, and click `Clone`. The GitHub Desktop software will then download the repository. The [GitHub documentation](https://help.github.com/desktop/guides/contributing/cloning-a-repository-from-github-to-github-desktop) also has good instructions with images for this section.
 
 ### GitHub Desktop configuration and intro to the command line
 When the repository download is complete, GitHub Desktop should should you a window similar to this:
