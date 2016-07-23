@@ -2,7 +2,7 @@
 ***
 
 ### Play
-To download and play the game, create an account and download a game client installer from the [Server 105 website](https://www.meridiannext.com/play/).
+To download and play the game, create an account and download a game client installer from the <a href="https://www.meridiannext.com/play/" target="_blank">Server 105 website</a>.
 
 ### Develop
 If you are unfamiliar with git and GitHub, read the [GitHub guide](https://github.com/OpenMeridian105/Meridian59/wiki/Setting-up-and-using-GitHub) first. This will tell you how to download the repository, set up the GitHub Desktop software and how to submit your changes.
