@@ -81,6 +81,7 @@ To download changes from GitHub repositories from Git Shell, you need the web ad
 When you cloned the repo in GitHub Desktop, it should have added two shortcuts:
 * `origin`, which is a shortcut to your own GitHub account's web address for the Meridian59 repo.
 * A link to the OpenMeridian105's copy of the Meridian59 repo, named `upstream` or `OpenMeridian105` depending on how old your copy of GitHub Desktop is.
+
 To see which shortcuts you have set up, you can run the command `git remote -v` from Git Shell. The following screenshot shows an example of running this command:
 <p align="center">
    <img src="http://i.imgur.com/AN1N7Ex.png" width="512">
