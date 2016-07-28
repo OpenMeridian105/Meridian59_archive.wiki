@@ -76,11 +76,15 @@ You can verify this command worked using the command `git config --global core.e
 If you installed Notepad++ somewhere other than the default directory, or are on a 32-bit version of Windows, you will need to edit the location of Notepad++ in the above command. For more information on setting editors in GitHub, this [StackOverflow answer](http://stackoverflow.com/questions/10564/how-can-i-set-up-an-editor-to-work-with-git-on-windows) is the most helpful resource I've found so far.
 
 #### Setting up links to other GitHub repositories
-The following screenshot shows the result of running the git command `git remote -v` which will show you which GitHub repositories you already have shortcuts set up for:
+To download changes from GitHub repositories from Git Shell, you need the web address of the repository. For example, the web address for this repo is `https://github.com/OpenMeridian105/Meridian59.git` (the .git is added on the end for the git software to recognise it). Rather than typing this in every time you want to download something, you can set up 'remotes' to repositories, which are essentially shortcuts you can use in place of the whole address. 
+
+When you cloned the repo in GitHub Desktop, it should have added two shortcuts:
+* `origin`, which is a shortcut to your own GitHub account's web address for the Meridian59 repo.
+* A link to the OpenMeridian105's copy of the Meridian59 repo, named `upstream` or `OpenMeridian105` depending on how old your copy of GitHub Desktop is.
+To see which shortcuts you have set up, you can run the command `git remote -v` from Git Shell. The following screenshot shows an example of running this command:
 <p align="center">
    <img src="http://i.imgur.com/AN1N7Ex.png" width="512">
 </p>
-The defaults you are likely to have on setup are `origin`, which should point to your own GitHub account page, and `upstream` or `OpenMeridian105`, which should point to the main 105 repository (shown as `upstream` in the screenshot).
 
 You can add other repositories using the following command (shown with the server 112 repo as example):
 `git remote add Server112 https://github.com/Arantis/Meridian59_112.git`
