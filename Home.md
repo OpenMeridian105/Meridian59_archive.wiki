@@ -20,7 +20,7 @@ There is also a new 3D Meridian 59 client using the Ogre engine - the repository
 If you have any questions about Meridian 59 development, feel free to drop into the IRC channel #Meridian59de on EsperNet (irc.esper.net). If you need an IRC client, [HexChat](https://hexchat.github.io/) is a lightweight, fast, cross-platform client, or use [IRCCloud](https://www.irccloud.com) if you're looking for a web-based IRC solution.
 
 ### Links
-[Open Meridian Project Forums](http://openmeridian.org/forums) - Meridian 59 community forums hosted by the Open Meridian project.
+[Forums](https://www.meridiannext.com/phpbb3/) - Meridian 59 community forums.
 
 [3D Ogre engine client GitHub page](https://github.com/cyberjunk/meridian59-dotnet) - New Meridian 59 3D Ogre client.
 
