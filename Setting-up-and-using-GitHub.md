@@ -31,6 +31,8 @@ These services combined allow all people interested in working on the game to ke
 
 In addition to this guide, you can read more about git commands in the [git documentation](https://git-scm.com/doc). The git features listed in this guide (everything run from the command prompt) are just a small part of the tools available for working with git repositories. There is also a [GitHub help site](https://help.github.com/) with a specific section for [git-related topics](https://help.github.com/categories/using-git/). Reading this guide first is recommended.
 
+Another very useful tutorial about git can be found [here](http://rypress.com/tutorials/git/index) and goes into much more depth about how git works.
+
 ## Initial Setup
 ### Create a GitHub account
 If you haven't done so already, create an account from the [GitHub homepage](https://github.com).
